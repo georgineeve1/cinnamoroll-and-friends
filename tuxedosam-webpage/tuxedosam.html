@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tuxedosam – Sanrio’s Dapper Penguin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #f7fbff;
+      --bg-2: #e9f5ff;
+      --ink: #244059;
+      --accent: #7ec8ff;
+      --accent-2: #b9e1ff;
+      --pink: #ffb7d5;
+      --yellow: #ffe89a;
+      --card: #ffffff;
+      --shadow: 0 10px 28px rgba(20, 40, 80, 0.10);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height: 1.65;
+      background: linear-gradient(180deg, var(--bg-1), var(--bg-2));
+      background-attachment: fixed;
+    }
+
+    /* --- Header --- */
+    header {
+      position: relative;
+      text-align: center;
+      padding: 64px 20px 110px;
+      background: radial-gradient(1200px 300px at 50% 0%, #dff2ff 0%, #eff8ff 40%, rgba(233,245,255,0) 70%) no-repeat,
+                  linear-gradient(135deg, #c9ebff, #eaf6ff);
+      overflow: hidden;
+      border-bottom-left-radius: 36px;
+      border-bottom-right-radius: 36px;
+      box-shadow: var(--shadow);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #1e3b54;
+    }
+
+    header p {
+      margin: 10px auto 0;
+      max-width: 700px;
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      opacity: 0.9;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #135;
+    }
+    .badge .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-2) inset; }
+
+    /* Decorative waves */
+    .waves {
+      position: absolute; left: 0; right: 0; bottom: -1px; height: 100px; pointer-events: none;
+    }
+    .waves svg { width: 100%; height: 100%; display: block; }
+
+    /* --- Layout --- */
+    main { max-width: 1000px; margin: -60px auto 60px; padding: 0 20px; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 880px) { .grid { grid-template-columns: 1.1fr 1fr; } }
+
+    /* --- Card / Sections --- */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(20,40,80,.14); }
+
+    h2.section-title {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin: 0 0 14px; font-size: 1.35rem; color: #17619a;
+      border-left: 8px solid var(--accent); padding-left: 12px;
+    }
+    .section-title .emoji { font-family: "Apple Color Emoji","Segoe UI Emoji", sans-serif; }
+
+    /* --- Profile image --- */
+    .profile-wrap { text-align: center; }
+    .profile-img {
+      width: 200px; height: 200px; object-fit: cover; border-radius: 50%;
+      border: 8px solid #f4fbff; box-shadow: 0 12px 24px rgba(0,0,0,.12);
+      transition: transform .3s ease;
+    }
+    .profile-img:hover { transform: scale(1.05) rotate(-2deg); }
+
+    /* --- Lists --- */
+    ul.clean { list-style: none; padding-left: 0; margin: 0; }
+    ul.clean li { padding: 10px 12px; border-radius: 12px; background: #f5fbff; margin-bottom: 10px; }
+    ul.clean li strong { color: #0f4b79; }
+
+    /* --- Pills --- */
+    .pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill { background: #eef7ff; border: 1px dashed #cfe9ff; padding: 8px 12px; border-radius: 999px; font-weight: 600; }
+
+    /* --- Info blocks --- */
+    .info {
+      background: linear-gradient(180deg, #fff, #f7fbff);
+      border: 1px solid #e7f2ff;
+    }
+
+    /* --- Gallery --- */
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 700px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
+    .gallery img { width: 100%; height: 150px; object-fit: cover; border-radius: 14px; box-shadow: 0 6px 14px rgba(0,0,0,.08); }
+
+    /* --- Footer --- */
+    footer {
+      text-align: center;
+      padding: 28px 16px; color: #3a5870; font-size: .95rem;
+    }
+
+    /* --- Micro animations --- */
+    @media (prefers-reduced-motion: no-preference) {
+      .floaty { animation: floaty 6s ease-in-out infinite; }
+      @keyframes floaty { 0%,100%{ transform: translateY(0) } 50%{ transform: translateY(-6px) } }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Tuxedosam</h1>
+    <p>The dapper, slightly clumsy penguin who owns 365 bow ties and loves good manners (and good snacks). 🐧🎀</p>
+    <span class="badge"><span class="dot"></span> Sanrio Classic Character</span>
+
+    <div class="waves" aria-hidden="true">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path fill="#cfeaff" d="M0,32L48,58.7C96,85,192,139,288,149.3C384,160,480,128,576,106.7C672,85,768,75,864,69.3C960,64,1056,64,1152,58.7C1248,53,1344,43,1392,37.3L1440,32L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"/>
+      </svg>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid">
+      <!-- Left Column -->
+      <section class="card info">
+        <div class="profile-wrap">
+          <img src="tuxedosam-1.jpg" alt="Tuxedosam" class="profile-img floaty"/>
+        </div>
+        <h2 class="section-title"><span class="emoji">📇</span> Basic Info</h2>
+        <ul class="clean">
+          <li><strong>Japanese Name:</strong> タキシードサム</li>
+          <li><strong>Birthday:</strong> May 12</li>
+          <li><strong>Species:</strong> Penguin</li>
+          <li><strong>Hometown:</strong> Tuxedo Island (Antarctica)</li>
+          <li><strong>Signature:</strong> Bow tie collection & sailor cap</li>
+        </ul>
+      </section>
+
+      <!-- Right Column -->
+      <section class="card">
+        <h2 class="section-title"><span class="emoji">🧵</span> Style & Vibes</h2>
+        <p>
+          Tuxedosam is all about classic charm with a playful twist—think crisp bow ties, a sailor cap, and a sweet tooth. He’s polite, earnest, and famously a bit clumsy, which only adds to his adorable aura.
+        </p>
+        <div class="pills" aria-label="traits">
+          <span class="pill">Dapper</span>
+          <span class="pill">Goofy</span>
+          <span class="pill">Polite</span>
+          <span class="pill">Foodie</span>
+          <span class="pill">Bow‑tie Collector</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title"><span class="emoji">📖</span> Backstory</h2>
+        <p>
+          A refined penguin who studied abroad (and picked up some English!), Tuxedosam became known for his impeccable manners and extensive bow‑tie wardrobe—one for every day of the year. He loves hanging out with friends by the sea and sampling tasty treats.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title"><span class="emoji">👀</span> Appearance</h2>
+        <p>
+          A round, sky‑blue penguin with a white belly, orange beak and feet, a jaunty sailor cap, and a colorful rotation of bow ties. Occasionally accompanied by his penguin pals—and lots of snacks.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title"><span class="emoji">👨‍👩‍👧‍👦</span> Friends & Family</h2>
+        <ul class="clean">
+          <li><strong>Besties:</strong> Chip, Dip, and other penguin buddies</li>
+          <li><strong>Sanrio Pals:</strong> Hello Kitty, Cinnamoroll, Pompompurin, My Melody</li>
+          <li><strong>Hobbies with Friends:</strong> Picnics, tea time, seaside strolls</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title"><span class="emoji">🗓️</span> First Appearance</h2>
+        <p>
+          Debuted in the late 1970s as one of Sanrio’s early classic characters, quickly winning hearts with his formal fashion and gentle personality.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title"><span class="emoji">✨</span> Fun Facts</h2>
+        <ul class="clean">
+          <li>Owns <strong>365 bow ties</strong>—one for each day!</li>
+          <li>Known to be a little clumsy, but always courteous.</li>
+          <li>Loves ice cream, donuts, and fancy treats.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title"><span class="emoji">🖼️</span> Gallery</h2>
+        <div class="gallery">
+          <img src="tuxedosam-1.jpg" alt="Tuxedosam posing with a bow tie">
+          <img src="tuxedosam-2.png" alt="Tuxedosam with sailor cap at the seaside">
+          <img src="tuxedosam-3.jpg" alt="Cute Tuxedosam sticker style">
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    Created with 💙 for Sanrio fans. Not an official Sanrio page.
+  </footer>
+</body>
+</html>

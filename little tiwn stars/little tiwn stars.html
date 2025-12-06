@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Little Twin Stars — Kiki & Lala</title>
+  <meta name="description" content="A cute, responsive single‑file fan page for the Little Twin Stars (Kiki & Lala), built with semantic HTML and modern CSS." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ----------------------------
+       Pastel UI — global styles
+    ----------------------------- */
+    :root{
+      --bg: #fffafc;
+      --ink: #3f3647;
+      --pink: #ffb3c6;
+      --blue: #a9d6ff;
+      --mint: #bff4e6;
+      --lav: #d8ccff;
+      --lemon: #ffe59d;
+      --rose: #ff9ac2;
+      --card: rgba(255,255,255,.75);
+      --ring: rgba(63,54,71,.12);
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+      --radius: 22px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--ink);
+      font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(60vmax 60vmax at 10% 10%, #ffe3f0 0%, transparent 55%),
+        radial-gradient(50vmax 50vmax at 90% 0%, #e7f4ff 0%, transparent 45%),
+        radial-gradient(60vmax 60vmax at 0% 100%, #f0fffb 0%, transparent 50%),
+        radial-gradient(60vmax 60vmax at 100% 100%, #f2ecff 0%, transparent 50%),
+        var(--bg);
+    }
+    img{max-width:100%; display:block}
+    a{color:#5c50e6}
+    .wrap{max-width:1100px; margin-inline:auto; padding-inline:clamp(16px,2.5vw,28px)}
+
+    /* Skip link for a11y */
+    .skip{position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden}
+    .skip:focus{left:16px; top:16px; width:auto; height:auto; background:#fff; padding:.6rem 1rem; border-radius:12px; box-shadow:var(--shadow)}
+
+    /* ----------------------------
+       Header & nav
+    ----------------------------- */
+    header{position:sticky; top:0; z-index:50; backdrop-filter:saturate(120%) blur(6px)}
+    .bar{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 20px; border-bottom:1px solid var(--ring); background:linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.65))}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.3px}
+    .logo{width:34px; height:34px; border-radius:50%; background:conic-gradient(from 210deg, var(--pink), var(--lav), var(--blue), var(--mint), var(--pink)); box-shadow:0 3px 10px rgba(0,0,0,.12)}
+    nav ul{list-style:none; display:flex; gap:8px; margin:0; padding:0}
+    nav a{display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:600; padding:.55rem .85rem; border-radius:999px; border:1px solid transparent}
+    nav a:hover{background:var(--card); border-color:var(--ring)}
+
+    /* ----------------------------
+       Hero with twinkling stars
+    ----------------------------- */
+    .hero{position:relative; isolation:isolate; overflow:hidden; padding: clamp(48px, 12vh, 120px) 0}
+    .hero .wrap{display:grid; grid-template-columns: 1.2fr .8fr; align-items:center; gap:clamp(22px,5vw,48px)}
+    .title{font-size:clamp(2.2rem, 4vw, 3.2rem); line-height:1.1; margin:0 0 10px}
+    .subtitle{font-size:clamp(1.05rem, 1.6vw, 1.2rem); opacity:.85; margin:0}
+    .cta{display:flex; gap:12px; margin-top:22px}
+    .btn{--bgc:#fff; --bd:transparent; display:inline-flex; align-items:center; gap:10px; padding:.9rem 1.1rem; border-radius:999px; font-weight:700; text-decoration:none; background:var(--bgc); border:1px solid var(--bd); box-shadow:var(--shadow)}
+    .btn.primary{--bgc:linear-gradient(135deg, var(--pink), var(--blue)); color:#3f2b46}
+    .btn.ghost{--bgc:rgba(255,255,255,.75); --bd:var(--ring)}
+
+    /* Cute illustration card */
+    .sparkle-card{position:relative; border-radius:var(--radius); padding:24px; background:linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.75)); box-shadow:var(--shadow); border:1px solid var(--ring)}
+    .sparkle-card .pill{display:inline-block; padding:.35rem .7rem; border-radius:999px; background:linear-gradient(135deg, var(--lemon), var(--mint)); font-size:.8rem; font-weight:700}
+
+    /* Stars layer */
+    .stars{position:absolute; inset:0; z-index:-1}
+    .star{position:absolute; width:8px; aspect-ratio:1; background:#fff; border-radius:50%; box-shadow:0 0 18px rgba(255,255,255,.8)}
+    .star::before, .star::after{content:""; position:absolute; inset:0; background:inherit; border-radius:inherit; filter:blur(2px)}
+    /* sprinkle positions */
+    /* We place stars using CSS variables set on each element: --x, --y, --s (scale), --d (delay) */
+    .star{left:var(--x); top:var(--y); transform:scale(var(--s)); animation:twinkle 3.6s ease-in-out infinite; animation-delay:var(--d)}
+    @keyframes twinkle{0%,100%{opacity:.5; transform:scale(calc(var(--s) * .8))} 50%{opacity:1; transform:scale(calc(var(--s) * 1.15))}}
+
+    /* ----------------------------
+       Sections
+    ----------------------------- */
+    section{scroll-margin-top:80px}
+    .section{padding: clamp(48px, 10vh, 96px) 0}
+    .lede{font-size:1.05rem; opacity:.9; max-width:70ch}
+
+    .cards{display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:18px}
+    .card{background:var(--card); border:1px solid var(--ring); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow)}
+    .card h3{margin:.2rem 0 .4rem}
+
+    .grid-2{display:grid; grid-template-columns:repeat(2, 1fr); gap:24px}
+    @media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}}
+
+    /* Timeline */
+    .timeline{position:relative; padding-left:26px}
+    .timeline::before{content:""; position:absolute; left:10px; top:0; bottom:0; width:2px; background:linear-gradient(var(--lav), var(--blue))}
+    .event{position:relative; margin:14px 0; padding:14px 16px; background:var(--card); border:1px solid var(--ring); border-radius:14px; box-shadow:var(--shadow)}
+    .event::before{content:"★"; position:absolute; left:-22px; top:10px; font-size:14px; color:#e19ad8}
+
+    /* Gallery placeholders (drop in your images later) */
+    .gallery{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px}
+    .ph{position:relative; aspect-ratio:1; border-radius:18px; background:repeating-conic-gradient(from 0deg, #fff 0 10deg, #f9f2ff 10deg 20deg); display:grid; place-items:center; border:1px dashed #cdb7ff}
+    .ph span{background:#fff; padding:.5rem .8rem; border-radius:999px; font-weight:600; box-shadow:var(--shadow)}
+
+    /* FAQ */
+    details{background:var(--card); border:1px solid var(--ring); border-radius:14px;}
+    .gallery img {
+  width: 100%;
+  aspect-ratio: 1;           /* keeps them square */
+  border-radius: 18px;       /* same roundness as .ph */
+  object-fit: cover;         /* crops instead of squishing */
+  box-shadow: var(--shadow); /* optional: same soft shadow */
+  border: 1px solid var(--ring);
+}
+
+    </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <div class="bar wrap">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        Little Twin Stars
+      </div>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#timeline">Timeline</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="stars" aria-hidden="true"></div>
+
+      <div class="wrap">
+        <div>
+          <h1 class="title">Little Twin Stars — Kiki &amp; Lala</h1>
+          <p class="subtitle">A pastel-cute fan page celebrating Sanrio’s dreamiest duo.</p>
+          <div class="cta">
+            <a class="btn primary" href="#about">Meet them</a>
+            <a class="btn ghost" href="#gallery">See the gallery</a>
+          </div>
+        </div>
+
+        <aside class="sparkle-card">
+          <span class="pill">Whimsical facts</span>
+          <ul>
+            <li>Kiki loves star-gazing and inventing gadgets.</li>
+            <li>Lala enjoys drawing, poetry, and baking.</li>
+            <li>They traveled from the Star of Compassion to learn new things!</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="wrap grid-2">
+        <div>
+          <h2>About Kiki &amp; Lala</h2>
+          <p class="lede">Born on Omoiyari-sei (the Star of Compassion), the twins drift on fluffy clouds, leaving sparkles and sweet dreams wherever they float.</p>
+          <div class="cards" style="margin-top:14px">
+            <div class="card"><h3>Kiki (兄)</h3><p>Curious, a little mischievous, and great with gadgets.</p></div>
+            <div class="card"><h3>Lala (妹)</h3><p>Gentle, creative, and always ready with a poem or pastry.</p></div>
+            <div class="card"><h3>Palette</h3><p>Pastel pinks, blues, and lavender—soft as starlight.</p></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Why we love them</h3>
+          <p>They’re a cozy reminder to be kind, curious, and just a little dreamy.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section id="timeline" class="section">
+      <div class="wrap">
+        <h2>Timeline</h2>
+        <div class="timeline">
+          <div class="event"><strong>1975</strong> — Little Twin Stars debut with Sanrio.</div>
+          <div class="event"><strong>1980s–90s</strong> — Appear on stationery, plushies, and TV spots.</div>
+          <div class="event"><strong>2000s+</strong> — Global collabs, fashion drops, and park attractions.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery placeholders -->
+    <section id="gallery" class="section">
+      <div class="wrap">
+        <h2>Gallery</h2>
+        <p class="lede">Drop your images into these slots later—placeholders keep the layout cute now.</p>
+<div class="gallery" style="margin-top:12px">
+  <img src="LALA.jpg" alt="Kiki floating on a cloud">
+  <img src="kiki.jpg" alt="Lala drawing stars">
+  <img src="little tiwn stars.jpg" alt="Kiki and Lala together">
+  <img src="stary.jpg" alt="Pastel star background">
+</div>
+
+
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="wrap">
+        <h2>FAQ</h2>
+        <details>
+          <summary>Are Kiki &amp; Lala siblings?</summary>
+          <div class="card" style="margin-top:8px"><p>Yes—twin brother and sister!</p></div>
+        </details>
+        <details style="margin-top:10px">
+          <summary>Where can I find official merch?</summary>
+          <div class="card" style="margin-top:8px"><p>Check Sanrio’s official stores and licensed partners.</p></div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="section" style="padding-top:24px">
+    <div class="wrap" style="text-align:center; opacity:.8">
+      Made with pastel vibes • Not affiliated with Sanrio
+    </div>
+  </footer>
+
+  <script>
+    // Sprinkle twinkling stars into .stars
+    (function(){
+      const root = document.querySelector('.stars');
+      if(!root) return;
+      const count = 42;
+      for(let i=0;i<count;i++){
+        const s = document.createElement('span');
+        s.className = 'star';
+        s.style.setProperty('--x', Math.random()*100 + '%');
+        s.style.setProperty('--y', Math.random()*100 + '%');
+        s.style.setProperty('--s', (0.6 + Math.random()*1.2).toFixed(2));
+        s.style.setProperty('--d', (Math.random()*3.6).toFixed(2)+'s');
+        root.appendChild(s);
+      }
+    })();
+  </script>
+</body>
+</html>
